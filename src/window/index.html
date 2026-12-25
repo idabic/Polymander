@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- The terminal writes its own style rules, so inline styles are allowed. Inline scripts are not. -->
+<title>Polymander</title>
+<link rel="stylesheet" href="window.css">
+<script type="module" src="window.js"></script>
+</head>
+<body>
+<header id="bar"></header>
+<main id="work"></main>
+<div id="notice" role="status" hidden></div>
+<form id="command">
+<label for="text" id="prompt"></label>
+<textarea id="text" rows="1" autocomplete="off" aria-describedby="plan"></textarea>
+<span id="plan" hidden></span>
+<button id="send" class="btn">Send</button>
+</form>
+<nav id="keys" aria-label="Function keys"></nav>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

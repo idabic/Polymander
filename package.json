@@ -1,0 +1,42 @@
+{
+  "name": "polymander",
+  "version": "0.1.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A two-panel commander for macOS and Linux that chats with models from several AI vendors.",
+  "type": "module",
+  "main": "dist/app/main.mjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "hub": "npm run build && node dist/hub/hub.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/*.test.ts'",
+    "test:app": "npm run build && node test/app.e2e.mjs",
+    "check": "npm run typecheck && npm test && npm run test:app",
+    "app": "npm run build && node scripts/make-app.mjs",
+    "installers": "npm run build && node scripts/make-installers.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.24.0",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/inter": "5.3.2",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "jose": "6.3.1",
+    "node-pty": "1.1.0",
+    "openai": "7.80.0"
+  },
+  "devDependencies": {
+    "@electron/get": "5.1.1",
+    "@types/node": "24.19.5",
+    "electron": "45.8.2",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2"
+  }
+}
