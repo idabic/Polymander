@@ -24,7 +24,7 @@ async function unpackElectron(platform, arch) {
 async function makeDmg(arch, label) {
   const folder = await unpackElectron('darwin', arch);
   const disk = join(work, `dmg-${arch}`);
-  makeMacApp(join(folder, 'Electron.app'), join(disk, `${name}.app`), arch);
+  makeMacApp(join(folder, 'Electron.app'), join(disk, `${name}.app`));
   symlinkSync('/Applications', join(disk, 'Applications'));
   const file = join(out, `Polymander-${version}-mac-${label}.dmg`);
   run('/usr/bin/hdiutil', ['create', '-quiet', '-volname', name, '-srcfolder', disk, '-fs', 'HFS+', '-format', 'ULFO', file]);

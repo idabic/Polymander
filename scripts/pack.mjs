@@ -27,15 +27,23 @@ export function fillApp(inside, terminals) {
   writeFileSync(join(inside, 'package.json'), JSON.stringify({ name: 'polymander', productName: name, desktopName: 'polymander.desktop', version, license: 'Apache-2.0', type: 'module', main: 'dist/app/main.mjs' }));
 }
 
+/** Which Macs an app is for. The Node that runs this script can be for another kind: on an Apple chip, an Intel Node runs too. */
+function macKind(program) {
+  // A Mac program starts with a mark of four bytes, and then the number of its processor type.
+  const kind = { 0x0100000c: 'darwin-arm64', 0x01000007: 'darwin-x64' }[readFileSync(program).readUInt32LE(4)];
+  if (!kind) throw new Error(`Cannot tell which Macs ${program} is for.`);
+  return kind;
+}
+
 /** Makes a Mac app at `app` from an Electron.app. */
-export function makeMacApp(electron, app, arch) {
+export function makeMacApp(electron, app) {
   const contents = join(app, 'Contents');
   rmSync(app, { recursive: true, force: true });
   mkdirSync(join(app, '..'), { recursive: true });
   run('/usr/bin/ditto', [electron, app]);
   renameSync(join(contents, 'MacOS/Electron'), join(contents, 'MacOS', name));
   rmSync(join(contents, 'Resources/default_app.asar'), { force: true });
-  fillApp(join(contents, 'Resources/app'), [`darwin-${arch}`]);
+  fillApp(join(contents, 'Resources/app'), [macKind(join(contents, 'MacOS', name))]);
   // Electron keeps these beside its app, so they would be lost.
   mkdirSync(join(contents, 'Resources/licences'));
   cpSync(join(electron, '../LICENSE'), join(contents, 'Resources/licences/Electron.txt'));
