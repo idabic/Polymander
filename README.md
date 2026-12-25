@@ -8,6 +8,14 @@ A two-panel commander for macOS and Linux that chats with models from several AI
 
 **This is an early version (0.1).** Expect rough edges and changes.
 
+![Polymander in the Blue 1994 theme, with a list of chats and three chats beside each other](docs/images/blue-1994.png)
+
+| Grey 2002 | Modern | A Claude Code panel |
+| --- | --- | --- |
+| ![The same chats in the Grey 2002 theme](docs/images/grey-2002.png) | ![The same chats in the Modern theme](docs/images/modern.png) | ![A chat with Claude Code beside it](docs/images/claude-code.png) |
+
+The chats in these pictures are made up.
+
 ## What is in it
 
 - Chats with Claude, OpenAI, OpenRouter, Ollama and a ChatGPT plan (Plus or Pro)
